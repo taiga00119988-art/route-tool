@@ -59,7 +59,13 @@ try {
     outline:3px solid var(--focus);outline-offset:2px}
 
   /* ---- ヘッダー：高速道路の案内標識を模したプレート＋配色切替 ---- */
+  /* ホーム画面追加（standalone＋black-translucent）ではステータスバーの下まで描画されるため、
+     safe-area 分だけヘッダー上部（と横向き時の左右）に余白を確保する。
+     通常ブラウザでは env() は 0 なので見た目は変わらない。背景色はステータスバー裏まで伸びる。 */
   .topbar{position:sticky;top:0;z-index:50;background:var(--header-bg);color:#fff;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-left:env(safe-area-inset-left,0px);
+    padding-right:env(safe-area-inset-right,0px);
     box-shadow:0 2px 8px rgba(0,0,0,.25)}
   .topbar-in{max-width:1280px;margin:0 auto;padding:10px 16px;display:flex;
     flex-direction:column;align-items:stretch;gap:10px}
@@ -100,7 +106,8 @@ try {
   .layout{display:grid;grid-template-columns:392px minmax(0,1fr);gap:18px;align-items:start}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;
     padding:18px;box-shadow:var(--shadow);transition:background-color .18s ease}
-  .controls{position:sticky;top:150px;max-height:calc(100vh - 166px);overflow-y:auto;
+  .controls{position:sticky;top:calc(150px + env(safe-area-inset-top,0px));
+    max-height:calc(100vh - 166px - env(safe-area-inset-top,0px));overflow-y:auto;
     overscroll-behavior:contain}
   .panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;
     flex-wrap:wrap;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
@@ -176,7 +183,7 @@ try {
   .favjump:active{opacity:.85}
   .favjump:focus-visible{outline-color:#ffd400;outline-offset:-3px}
   .favbox{margin-top:18px;border-top:1px dashed var(--line-strong);padding-top:14px;
-    scroll-margin-top:152px;border-radius:8px}
+    scroll-margin-top:calc(152px + env(safe-area-inset-top,0px));border-radius:8px}
   .favbox.flash{outline:3px solid var(--focus);outline-offset:4px}
   @media (prefers-reduced-motion:reduce){.favbox{transition:none}}
   .favhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -197,7 +204,7 @@ try {
     background:var(--panel);color:var(--ext);font-size:13px;font-weight:700;cursor:pointer}
   .favactions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
-  .status{scroll-margin-top:152px;font-size:13.5px;color:var(--sub);line-height:1.65;margin:0 0 12px;
+  .status{scroll-margin-top:calc(152px + env(safe-area-inset-top,0px));font-size:13.5px;color:var(--sub);line-height:1.65;margin:0 0 12px;
     background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
   .status:empty{display:none}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;
@@ -444,8 +451,8 @@ try {
     .signplate{padding:5px 12px 5px 9px}
     .headtools{grid-template-columns:auto 1fr auto;gap:6px}
     .favjump{padding:8px 7px;font-size:12px}
-    .favbox{scroll-margin-top:128px}
-    .status{scroll-margin-top:128px}
+    .favbox{scroll-margin-top:calc(128px + env(safe-area-inset-top,0px))}
+    .status{scroll-margin-top:calc(128px + env(safe-area-inset-top,0px))}
     .nums{grid-template-columns:1fr 1fr}
     .pair{font-size:16.5px}
     .num b{font-size:18px}
